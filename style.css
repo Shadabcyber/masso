@@ -1,0 +1,151 @@
+:root {
+    --black: #050505;
+    --gold: #c5a059;
+    --white: #ffffff;
+    --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden; /* Opened होने तक स्क्रॉल बंद */
+}
+
+.scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+.panel {
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* Cinematic Background */
+.vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.9) 100%);
+    pointer-events: none;
+}
+
+/* Gift Box */
+.gift-wrapper {
+    width: 130px;
+    height: 130px;
+    position: relative;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.box-body {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1a1a, #000);
+    border: 1px solid var(--gold);
+    position: relative;
+}
+
+.box-lid {
+    position: absolute;
+    top: -10px; left: -5px;
+    width: 140px; height: 30px;
+    background: #1a1a1a;
+    border: 1px solid var(--gold);
+    z-index: 12;
+    transition: all 1s var(--ease);
+}
+
+.ribbon {
+    position: absolute;
+    width: 20px; height: 100%;
+    left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+}
+
+/* Opening Animation */
+.opened .box-lid {
+    transform: translateY(-150px) rotateX(45deg);
+    opacity: 0;
+}
+
+.opened .gift-wrapper {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s var(--ease);
+}
+
+/* Quote Card */
+.quote-card {
+    padding: 40px;
+    width: 80%;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.2s var(--ease);
+}
+
+.quote-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Heart Photo Gallery */
+.gallery {
+    height: auto;
+    min-height: 100vh;
+    padding: 50px 0;
+    scroll-snap-align: none; /* Allow free scrolling in gallery */
+}
+
+.photo-frame {
+    width: 300px;
+    height: 280px;
+    margin: 40px auto;
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+    transition: all 1s var(--ease);
+}
+
+.heart-border {
+    width: 100%; height: 100%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    clip-path: path('M150 24C120 -20 20 0 20 80C20 135 150 240 150 240C150 240 280 135 280 80C280 0 180 -20 150 24Z');
+}
+
+.heart-clip {
+    width: 95%; height: 95%;
+    clip-path: path('M142 24C114 -20 20 0 20 80C20 135 142 240 142 240C142 240 264 135 264 80C264 0 170 -20 142 24Z');
+    overflow: hidden;
+}
+
+.heart-clip img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame.in-view {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.instruction { margin-top: 30px; color: var(--gold); letter-spacing: 2px; font-size: 0.8rem; }
+.final-message { padding: 60px; color: var(--gold); font-family: 'Playfair Display'; font-size: 1.5rem; }

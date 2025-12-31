@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Surprise For You</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="scroll-container">
+
+        <!-- STEP 1 : Gift -->
+        <section class="panel hero" id="step1">
+            <div class="vignette"></div>
+
+            <div class="gift-wrapper" id="giftTrigger">
+                <div class="box-lid"></div>
+                <div class="box-body">
+                    <div class="ribbon"></div>
+                </div>
+            </div>
+
+            <div class="instruction">Tap to Open</div>
+        </section>
+
+        <!-- STEP 2 : Message -->
+        <section class="panel message hidden" id="step2">
+            <div class="quote-card">
+                <p id="quote-text"></p>
+                <div class="divider"></div>
+                <span class="new-year-text">Happy New Year 2026</span>
+            </div>
+
+            <div class="scroll-indicator">↓ Scroll for our memories</div>
+        </section>
+
+        <!-- STEP 3 : Gallery -->
+        <section class="panel gallery hidden" id="step3">
+            <div class="photo-stream" id="photo-stream"></div>
+            <div class="final-message">You are my best memory. ❤️</div>
+        </section>
+
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+
